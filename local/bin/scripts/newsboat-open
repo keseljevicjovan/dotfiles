@@ -15,14 +15,16 @@ case "$url" in
     ;;
 
   *.pdf)
-    file="$cache_dir/$(basename "$url")"
-    [ -f "$file" ] || wget -qO "$file" "$url"
+    file="$cache_dir/${url#https://}"
+    mkdir -p "$(dirname "$file")"
+    [ -f "$file" ] || curl -s "$url" > "$file"
     zathura "$file"
     ;;
 
   *.jpg|*.jpeg|*.png|*.gif|*.webp)
-    file="$cache_dir/$(basename "$url")"
-    [ -f "$file" ] || wget -qO "$file" "$url"
+    file="$cache_dir/${url#https://}"
+    mkdir -p "$(dirname "$file")"
+    [ -f "$file" ] || curl -s "$url" > "$file"
     case "$XDG_SESSION_TYPE" in
       wayland) swayimg "$file" ;;
       x11) nsxiv "$file" ;;
@@ -30,6 +32,6 @@ case "$url" in
     ;;
 
   *)
-    w3m "$url"
+    $BROWSER "$url"
     ;;
 esac

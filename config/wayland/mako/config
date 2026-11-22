@@ -1,7 +1,6 @@
 font=JetBrainsMono Nerd Font 9
 format=<b>%s</b>\n%b
 sort=-time
-output=DP-1
 layer=overlay
 anchor=top-right
 background-color=#222222

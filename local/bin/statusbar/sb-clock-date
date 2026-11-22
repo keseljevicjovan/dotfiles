@@ -1,4 +1,3 @@
 #!/bin/sh
 
-#LC_TIME=sr_ME.utf8 
 date '+%d %b, %A'

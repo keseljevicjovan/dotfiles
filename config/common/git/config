@@ -3,8 +3,7 @@
   name = keseljevicjovan
 [init]
   defaultbranch = main
-[credential]
-  helper = libsecret
+[color]
+  pager = false
 [core]
-  editor = nvim
-  pager  = nvim +Man! -c 'set syntax=git'
+  pager = nvim -R -M -n --cmd 'set nomodeline noswapfile noundofile' -

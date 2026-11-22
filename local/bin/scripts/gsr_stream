@@ -1,5 +1,5 @@
 #!/bin/sh
 
 KEY=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 32 | head -n 1)
-echo -n "https://stream.kakavproblem.online/$KEY" | clipboard-copy
+echo -n "https://stream.kakavproblem.online/$KEY" | wl-copy
 gpu-screen-recorder -w "$(slurp -o -f '%o')" -c flv -f 60 -q 5000 -bm cbr -ac aac -ab 160k -a "$(pactl get-default-sink).monitor" -o "rtmp://10.100.0.1:1935/$KEY"

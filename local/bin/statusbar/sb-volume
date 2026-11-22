@@ -2,7 +2,7 @@
 
 vol="$(wpctl get-volume @DEFAULT_AUDIO_SINK@)"
 
-[ "$vol" != "${vol%\[MUTED\]}" ] && echo "  muted" && exit
+[ "$vol" != "${vol%\[MUTED\]}" ] && echo " muted" && exit
 
 vol="${vol#Volume: }"
 
@@ -15,10 +15,10 @@ split() {
 vol="$(printf "%.0f" "$(split "$vol" ".")")"
 
 case 1 in
-	$((vol >= 70)) ) icon=" " ;;
-	$((vol >= 30)) ) icon=" " ;;
-	$((vol >= 1)) )  icon=" " ;;
-	* ) echo "  muted" && exit ;;
+	$((vol >= 70)) ) icon="" ;;
+	$((vol >= 30)) ) icon="" ;;
+	$((vol >= 1)) )  icon="" ;;
+	* ) echo " muted" && exit ;;
 esac
 
 echo "$icon $vol%"
