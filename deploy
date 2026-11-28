@@ -63,7 +63,7 @@ case "${session:-}" in
   *) dir= ;;
 esac
 
-for path in "$DOTFILES/config/common/"* "$dir"/*; do
+for path in "$DOTFILES/config/"* "$dir"/*; do
   [ -e "$path" ] || continue
   ln -sfn "$path" "$HOME/.config/$(basename "$path")"
 done
@@ -72,7 +72,7 @@ done
   printf '%b\n' "$symlinks" |
   while read -r src dst; do
     mkdir -p "$(dirname "$HOME/$dst")"
-    ln -sf "$DOTFILES/$src" "$HOME/$dst"
+    ln -sfn "$DOTFILES/$src" "$HOME/$dst"
   done
 }
 
@@ -81,6 +81,6 @@ done
 
 [ -z "${firefox:-}" ] || {
   for profile in "$HOME"/.config/mozilla/firefox/*.default*; do
-    [ -d "$profile" ] && ln -sf "$DOTFILES/$firefox/"* "$profile/"
+    [ -d "$profile" ] && ln -sfn "$DOTFILES/$firefox/"* "$profile/"
   done
 }
