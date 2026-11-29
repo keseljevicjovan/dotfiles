@@ -1,5 +1,5 @@
 dwlb &
-#wlr-randr --output DP-1 --mode 1920x1080@60 --pos 0,0 --output HDMI-A-1 --mode 1920x1080@143.600 --pos 1920,0
+wlr-randr --output DP-1 --mode 1920x1080@60 --pos 0,0 --output HDMI-A-1 --mode 1920x1080@143.600 --pos 1920,0
 mako &
 someblocks -p | dwlb -status-stdin all &
 widle -t 600 swaylock &

@@ -1,34 +1,20 @@
 # Dotfiles
 
-My personal Linux configuration for X11 and Wayland.
+This repository contains my personal dotfiles and configuration for:
 
-## Included
-
-Common:
-
+- foot
 - git
+- hypr
 - lf
+- mako
 - mpv
+- ~~neovim~~ (moved to [init.lua](https://github.com/keseljevicjovan/init.lua))
 - newsboat
+- swayimg
+- swaylock
 - tmux
 - zathura
 - zsh
-- ~~neovim~~ (moved to [init.lua](https://github.com/keseljevicjovan/init.lua))
-
-X11:
-
-- xinit
-- xresources
-- dunst
-- picom
-
-Wayland:
-
-- foot
-- hypr
-- mako
-- swayimg
-- swaylock
 
 Status bar scripts for `dwmblocks`/`someblocks` are also included.
 
@@ -48,10 +34,10 @@ cd dotfiles
 By default, `deploy` uses `setups/wayland.config`. A different setup can be specified:
 
 ```sh
-./deploy setups/xorg.config
+./deploy setups/minimal.config
 ```
 
-# Updates
+## Updates
 
 To update the dotfiles, simply pull the latest changes.
 
